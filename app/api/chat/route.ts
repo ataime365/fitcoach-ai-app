@@ -1,13 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const N8N_WEBHOOK_URL = process.env.N8N_WEBHOOK_URL;
-
-if (!N8N_WEBHOOK_URL) {
-  throw new Error('N8N_WEBHOOK_URL environment variable is not set');
-}
-
 export async function POST(request: NextRequest) {
   try {
+    // Check for webhook URL
+    const N8N_WEBHOOK_URL = process.env.N8N_WEBHOOK_URL;
+
+    if (!N8N_WEBHOOK_URL) {
+      console.error('N8N_WEBHOOK_URL environment variable is not set');
+      return NextResponse.json(
+        { error: 'Server configuration error', code: 'CONFIG_ERROR' },
+        { status: 500 }
+      );
+    }
+
     const body = await request.json();
     const { message, sessionId } = body;
 
