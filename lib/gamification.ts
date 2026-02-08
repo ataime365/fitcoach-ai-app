@@ -193,15 +193,15 @@ function checkNewAchievements(progress: UserProgress): typeof ACHIEVEMENTS[numbe
       return;
     }
 
-    // Check message-based achievements
-    if (!achievement.type || achievement.type === 'messages') {
+    // Check message-based achievements (achievements without 'type' property)
+    if (!('type' in achievement)) {
       if (progress.totalMessages >= achievement.requirement) {
         newAchievements.push(achievement);
       }
     }
 
     // Check workout-based achievements
-    if (achievement.type === 'workouts') {
+    if ('type' in achievement && achievement.type === 'workouts') {
       if (progress.workoutsSaved >= achievement.requirement) {
         newAchievements.push(achievement);
       }
