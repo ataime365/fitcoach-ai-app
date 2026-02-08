@@ -126,7 +126,7 @@ export default function GamificationSidebar() {
                     </div>
                     {!isUnlocked && (
                       <div className="text-xs text-gray-500 mt-1">
-                        {achievement.type === 'workouts'
+                        {'type' in achievement && achievement.type === 'workouts'
                           ? `Save ${achievement.requirement} ${achievement.requirement === 1 ? 'workout' : 'workouts'}`
                           : `Send ${achievement.requirement} ${achievement.requirement === 1 ? 'message' : 'messages'}`}
                       </div>
